@@ -29,8 +29,8 @@ values
     'core-frontend-stack',
     'Primary Front-End Technologies',
     $$Athinodoros works primarily with JavaScript and TypeScript and has extensive experience with React-based frontend development. His frontend technology experience includes HTML5, CSS/SCSS, JavaScript, TypeScript, React, Redux Toolkit, Vite, Vue.js, Next.js, MUI, AG Grid, Fluent UI, Vuetify, and Quasar. He prefers conventional component styling approaches such as CSS/SCSS and established component systems such as MUI for professional application development.$$,
-    'frontend-engineering',
-    'Frontend Engineering',
+    'software-engineering',
+    'Software Engineering',
     3
   ),
   (

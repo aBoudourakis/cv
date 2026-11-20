@@ -4,7 +4,7 @@
     { "id": "factual-education", "type": "factual", "question": "What is Athinodoros' academic background?", "expectedCategories": ["education"] },
     { "id": "factual-languages", "type": "factual", "question": "What languages does he speak?", "expectedCategories": ["language"] },
 
-    { "id": "technology-frontend-stack", "type": "technology", "question": "What frontend frameworks and libraries does he have experience with?", "expectedCategories": ["skill", "frontend-engineering"] },
+    { "id": "technology-frontend-stack", "type": "technology", "question": "What frontend frameworks and libraries does he have experience with?", "expectedCategories": ["skill", "software-engineering"] },
     { "id": "technology-realtime", "type": "technology", "question": "Does he have experience with real-time systems, like WebSockets or Server-Sent Events?", "expectedCategories": ["realtime-systems"] },
 
     { "id": "employment-history", "type": "employment", "question": "Where has he worked previously?", "expectedCategories": ["experience"] },

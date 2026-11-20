@@ -176,12 +176,13 @@ export const experience: ExperienceItem[] = [
 export const skills: SkillCategory[] = [
 	{
 		page: 1,
-		id: 'frontend-engineering',
-		label: 'Frontend Engineering',
+		id: 'software-engineering',
+		label: 'Software Engineering',
 		items: [
 			'JavaScript',
 			'TypeScript',
 			'React',
+			'Node.js',
 			'Next.js',
 			'Vue.js',
 			'Dart',
@@ -217,8 +218,10 @@ export const skills: SkillCategory[] = [
 		label: 'Frontend Architecture & Web Engineering',
 		items: [
 			'REST APIs',
+			'GraphQL',
 			'Server-Sent Events (SSE)',
 			'WebSocket',
+			'MongoDB',
 			'Real-time Applications',
 			'OAuth 2.0 / OpenID Connect (OIDC)',
 			'Keycloak',
@@ -231,6 +234,7 @@ export const skills: SkillCategory[] = [
 		items: [
 			'Jest',
 			'Vitest',
+			'Mocha',
 			'React Testing Library',
 			'Unit Testing',
 			'Integration Testing',
@@ -397,6 +401,24 @@ export const seminars: SeminarItem[] = [
 ];
 
 export const certificates2: CertificateItem[] = [
+	{
+		page: 2,
+		title: "NodeJS - The Complete Guide (MVC, REST APIs, GraphQL, Deno)",
+		subtitle: "Certificate",
+		year: "2026",
+		link: "ude.my/UC-569c6da1-afff-411b-a5c4-da317358c365/",
+		issuer: "Udemy - Maximilian Schwarzmüller",
+		organization: "Udemy"
+	},
+	{
+		page: 2,
+		title: "NestJS: The Complete Developer's Guide",
+		subtitle: "Certificate",
+		year: "2026",
+		link: "ude.my/UC-cb97b621-b414-486d-b267-ac50f70963ff",
+		issuer: "Udemy - Stephen Grider",
+		organization: "Udemy"
+	},
 	{
 		page: 2,
 		title: "AI Agents & Workflows - The Practical Guide",

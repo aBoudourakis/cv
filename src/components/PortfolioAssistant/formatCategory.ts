@@ -12,7 +12,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 	// Assistant-only knowledge-layer categories (rag/assistantKnowledge.ts) —
 	// friendly labels only; never the raw assistant_knowledge slug/id (task §11).
 	'professional-summary': 'Professional Summary',
-	'frontend-engineering': 'Frontend Engineering',
+	'software-engineering': 'Software Engineering',
 	'ui-ux': 'UI/UX',
 	architecture: 'Frontend Architecture',
 	'realtime-systems': 'Real-Time Systems',

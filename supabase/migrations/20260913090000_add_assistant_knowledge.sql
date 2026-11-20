@@ -24,7 +24,7 @@ create table assistant_knowledge (
   slug          text not null unique,        -- deterministic key ingestion addresses rows by, e.g. "professional-positioning"
   title         text not null,
   content       text not null,               -- the text embedded and sent to the LLM as retrieved context
-  category      text not null,               -- professional-summary | frontend-engineering | ui-ux | architecture | realtime-systems | startup-experience | leadership | working-style | project-ownership | ai-rag | tooling | education | career-preferences | technical-decision | interview-example
+  category      text not null,               -- professional-summary | software-engineering | ui-ux | architecture | realtime-systems | startup-experience | leadership | working-style | project-ownership | ai-rag | tooling | education | career-preferences | technical-decision | interview-example
   source_label  text,                        -- friendly provenance shown as the citation's "source", e.g. "Professional Summary" — never a fabricated URL
   visibility    text not null default 'assistant_only' check (visibility = 'assistant_only'),
   priority      smallint not null default 1 check (priority between 1 and 3),  -- 1 = supporting/general, 2 = relevant, 3 = strong/authoritative

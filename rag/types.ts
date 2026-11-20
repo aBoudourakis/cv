@@ -24,7 +24,7 @@ export interface PortfolioChunk {
 		// table by rag/assistantKnowledge.ts. See docs/RAG Portfolio Assistant Implementation
 		// Specification.md, "Assistant-Only Professional Knowledge Layer".
 		| 'professional-summary'
-		| 'frontend-engineering'
+		| 'software-engineering'
 		| 'ui-ux'
 		| 'architecture'
 		| 'realtime-systems'
