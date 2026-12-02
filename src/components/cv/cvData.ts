@@ -403,6 +403,15 @@ export const seminars: SeminarItem[] = [
 export const certificates2: CertificateItem[] = [
 	{
 		page: 2,
+		title: "The complete NUXT.JS V4 course.",
+		subtitle: "Certificate",
+		year: "2026",
+		link: "ude.my/UC-13fa845c-0de7-428a-9d1a-2cd7a1d39072/",
+		issuer: "Udemy - Coding Revolution",
+		organization: "Udemy"
+	},
+	{
+		page: 2,
 		title: "NodeJS - The Complete Guide (MVC, REST APIs, GraphQL, Deno)",
 		subtitle: "Certificate",
 		year: "2026",
