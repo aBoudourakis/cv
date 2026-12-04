@@ -41,6 +41,12 @@ function kindForErrorCode(code: string | undefined): AssistantTransportError['ki
 	return 'unknown';
 }
 
+function isBeyondWorkOverview(question: string): boolean {
+	const normalized = question.toLowerCase().trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+	if (normalized === BEYOND_WORK_QUESTION.toLowerCase().replace(/[.!?]+$/, '')) return true;
+	return /^(?:(?:(?:can|could) you )?tell me (?:more )?about |i(?:'d| would) like to know about |(?:what|how) about |(?:what is|what's) )?(?:(?:athinodoros|him|his life) )?(?:(?:the )?beyond[\s-]+work(?: page)?|outside (?:of )?work)$/.test(normalized);
+}
+
 /** Constructor shape of familiar-js's AssistantTransportError, injected rather than imported at runtime — see the comment on the constructor below. */
 type AssistantTransportErrorCtor = new (message: string, kind?: AssistantTransportError['kind']) => AssistantTransportError;
 
@@ -68,8 +74,8 @@ export class PortfolioChatTransport implements Transport {
 	}
 
 	async send(request: AssistantRequest, signal?: AbortSignal): Promise<AssistantResponse> {
-		// The Beyond Work page isn't in the RAG index, so answer locally with a link to it.
-		if (request.question.trim() === BEYOND_WORK_QUESTION) {
+		// Overview requests keep the suggestion's fixed answer; specific questions use RAG.
+		if (isBeyondWorkOverview(request.question)) {
 			return {
 				answer: BEYOND_WORK_ANSWER,
 				sources: [{ title: 'Beyond Work · Visit the page', url: BEYOND_WORK_ROUTE }],

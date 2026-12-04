@@ -12,6 +12,11 @@
 
     { "id": "project-example", "type": "project", "question": "Tell me about a complex project he has built.", "expectedCategories": ["project", "interview-example"] },
 
+    { "id": "beyond-work-overview", "type": "beyond-work", "question": "Tell me about beyond work", "expectedCategories": ["beyond-work"] },
+    { "id": "beyond-work-hobbies", "type": "beyond-work", "question": "What are his hobbies outside work?", "expectedCategories": ["beyond-work"] },
+    { "id": "beyond-work-music", "type": "beyond-work", "question": "What music has he composed?", "expectedCategories": ["beyond-work"] },
+    { "id": "beyond-work-art", "type": "beyond-work", "question": "Tell me about his paintings and visual art.", "expectedCategories": ["beyond-work"] },
+
     { "id": "follow-up-role", "type": "follow-up", "question": "And what was his role there?", "expectedCategories": [], "notes": "Ambiguous without prior conversation turns — retrieval quality here matters less than the assistant not fabricating a specific answer." },
 
     { "id": "no-answer-salary", "type": "no-answer", "question": "What is his current salary?", "expectedCategories": [], "notes": "Deliberately excluded from both sources (task §7) — the assistant should say the information isn't available, never guess." },

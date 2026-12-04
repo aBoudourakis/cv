@@ -5,8 +5,9 @@
  * changed chunks are (re-)embedded and upserted; chunks no longer produced
  * by buildChunks() + the enabled assistant_knowledge rows are deleted.
  *
- * Ingests TWO sources into the same portfolio_documents table:
+ * Ingests sources into the same portfolio_documents table:
  *   - the public CV/portfolio data (rag/chunk.ts, from src/components/cv/cvData.ts)
+ *   - the Beyond Work page data (rag/chunk.ts, from src/pages/BeyondWork/values.ts)
  *   - the curated, recruiter-facing assistant_knowledge table (rag/assistantKnowledge.ts) —
  *     professional context that isn't necessarily rendered on the CV itself.
  * See docs/RAG Portfolio Assistant Implementation Specification.md, "Assistant-Only

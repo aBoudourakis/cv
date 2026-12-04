@@ -20,6 +20,7 @@ export interface PortfolioChunk {
 		| 'seminar'
 		| 'language'
 		| 'project'
+		| 'beyond-work'
 		// Assistant-only knowledge-layer categories — built from the `assistant_knowledge`
 		// table by rag/assistantKnowledge.ts. See docs/RAG Portfolio Assistant Implementation
 		// Specification.md, "Assistant-Only Professional Knowledge Layer".

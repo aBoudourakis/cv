@@ -9,6 +9,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 	seminar: 'Seminars',
 	language: 'Languages',
 	project: 'Projects',
+	'beyond-work': 'Beyond Work',
 	// Assistant-only knowledge-layer categories (rag/assistantKnowledge.ts) —
 	// friendly labels only; never the raw assistant_knowledge slug/id (task §11).
 	'professional-summary': 'Professional Summary',

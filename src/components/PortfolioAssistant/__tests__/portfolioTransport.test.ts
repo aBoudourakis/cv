@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AssistantTransportError } from 'familiar-js';
 import { PortfolioChatTransport } from '../portfolioTransport.ts';
+import { BEYOND_WORK_ANSWER, BEYOND_WORK_QUESTION, BEYOND_WORK_ROUTE } from '../constants.ts';
 
 function jsonResponse(body: unknown, ok = true, status = 200) {
 	return { ok, status, json: async () => body } as Response;
@@ -45,6 +46,41 @@ describe('PortfolioChatTransport', () => {
 
 		expect(result.answer).toBe('He has built several React interfaces.');
 		expect(result.sources?.[0].title).toBe('Experience · Dealio');
+	});
+
+	it.each([
+		BEYOND_WORK_QUESTION,
+		'beyond work',
+		'Tell me about beyond work',
+		'  WHAT ABOUT  ATHINODOROS BEYOND-WORK?!  ',
+		'Tell me about his life beyond work.',
+		'Can you tell me more about him outside of work?',
+		'What is beyond work?',
+		'Tell me about the Beyond Work page.',
+	])('returns the suggested answer locally for the overview question %s', async (question) => {
+		const result = await new PortfolioChatTransport(AssistantTransportError).send({ question, conversation: [] });
+
+		expect(result).toEqual({
+			answer: BEYOND_WORK_ANSWER,
+			sources: [{ title: 'Beyond Work · Visit the page', url: BEYOND_WORK_ROUTE }],
+		});
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		'What music does he compose beyond work?',
+		'Tell me about beyond work and his React experience',
+		'What are his hobbies?',
+	])('sends specific or related questions to the backend: %s', async (question) => {
+		vi.mocked(fetch).mockResolvedValueOnce(jsonResponse({
+			answer: 'He composes music.',
+			sources: [{ id: 'beyond-work-music', title: 'Music and Composition', category: 'beyond-work', url: '/beyond-work' }],
+		}));
+
+		const result = await new PortfolioChatTransport(AssistantTransportError).send({ question, conversation: [] });
+
+		expect(JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string).question).toBe(question);
+		expect(result.sources).toEqual([{ title: 'Beyond Work · Music and Composition', url: '/beyond-work' }]);
 	});
 
 	it('throws a rate-limit AssistantTransportError on a 429', async () => {

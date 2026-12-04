@@ -1,8 +1,6 @@
 /**
- * Builds RAG knowledge-base chunks directly from the existing structured CV
- * data (`src/components/cv/cvData.ts`) — this is the single source of truth
- * for both the CV UI and the RAG ingestion pipeline; nothing here duplicates
- * or edits that file.
+ * Builds RAG knowledge-base chunks from the structured CV and Beyond Work
+ * page data, using the same source of truth as the corresponding UI.
  *
  * Design notes (see docs/RAG Portfolio Assistant Implementation Specification.md, §6-8):
  * - `certificates` and `certificates2` (two arrays sharing one type in
@@ -30,6 +28,17 @@ import {
 	skills,
 	type BulletItem,
 } from '../src/components/cv/cvData.ts';
+import {
+	artWorkSection,
+	artWorkSubSection1,
+	artWorkSubSection2,
+	interestsActivities,
+	intro,
+	musicWorks,
+	musicWorksSection,
+	workingTraits,
+	workingTraitsSection,
+} from '../src/pages/BeyondWork/values.ts';
 import type { PortfolioChunk } from './types.ts';
 
 function slugify(value: string): string {
@@ -212,6 +221,58 @@ export function buildChunks(): PortfolioChunk[] {
 			content: `${item.title} (${item.period}).${item.description ? ` ${item.description}` : ''} ${bulletText}`.trim(),
 		});
 	}
+
+	// --- Beyond Work ---------------------------------------------------------
+	const beyondWorkSource = { category: 'beyond-work' as const, sourceUrl: '/beyond-work' };
+	chunks.push(
+		{
+			...beyondWorkSource,
+			id: 'beyond-work-overview',
+			title: 'Beyond Work — Interests and Creative Work',
+			content: `Beyond work, Athinodoros shares interests, hobbies and creative work. ${intro.paragraph} ` +
+				`${musicWorksSection.title}; ${artWorkSection.title}; interests and activities include ` +
+				`${interestsActivities.map((activity) => activity.name).join(', ')}.`,
+		},
+		{
+			...beyondWorkSource,
+			id: 'beyond-work-music',
+			title: 'Beyond Work — Music and Composition',
+			content: `Athinodoros' music and composition: ${musicWorksSection.description ?? ''} ` +
+				`${typeof musicWorksSection.more === 'string' ? musicWorksSection.more : ''} ` +
+				musicWorks.map((work) =>
+					`${work.title}${work.type ? ` (${work.type})` : ''}: ${work.description ?? ''} ${work.instruments?.join(', ') ?? ''}`,
+				).join(' '),
+		},
+		{
+			...beyondWorkSource,
+			id: 'beyond-work-art',
+			title: 'Beyond Work — Art and Design',
+			content: `Athinodoros' art and design: ${artWorkSection.description ?? ''} ` +
+				`${typeof artWorkSection.more === 'string' ? artWorkSection.more : ''} ` +
+				[artWorkSubSection1, artWorkSubSection2].map((section) =>
+					`${section.title}: ${section.items?.map((item) => item.title).join(', ') ?? ''}.`,
+				).join(' '),
+		},
+		{
+			...beyondWorkSource,
+			id: 'beyond-work-activities',
+			title: 'Beyond Work — Interests and Activities',
+			content: `Athinodoros' interests and activities beyond work: ` +
+				interestsActivities.map((activity) => {
+					const details = Array.isArray(activity.more)
+						? activity.more.map((item) => `${item.title}${item.description ? `: ${item.description}` : ''}`).join(', ')
+						: typeof activity.more === 'string' ? activity.more : '';
+					return `${activity.name}: ${activity.description ?? ''} ${details}`.trim();
+				}).join(' '),
+		},
+		{
+			...beyondWorkSource,
+			id: 'beyond-work-working-traits',
+			title: 'Beyond Work — How Interests Influence His Work',
+			content: `Athinodoros on how his interests influence his work: ${workingTraitsSection.description ?? ''} ` +
+				workingTraits.map((trait) => `${trait.title}: ${trait.description}`).join(' '),
+		},
+	);
 
 	return chunks;
 }

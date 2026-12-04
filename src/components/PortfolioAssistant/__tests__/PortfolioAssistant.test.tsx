@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import PortfolioAssistant from '../PortfolioAssistant.tsx';
-import { ASSISTANT_TITLE } from '../constants.ts';
+import { ASSISTANT_TITLE, BEYOND_WORK_ANSWER, BEYOND_WORK_QUESTION } from '../constants.ts';
 
 const LAUNCHER_NAME = ASSISTANT_TITLE;
 
@@ -146,6 +146,30 @@ describe('PortfolioAssistant', () => {
 		const [, requestInit] = vi.mocked(fetch).mock.calls[0];
 		const requestBody = JSON.parse(requestInit!.body as string);
 		expect(requestBody.question).toBe(question);
+	});
+
+	it('shows the fixed Beyond Work answer and link for the suggested question', async () => {
+		const user = userEvent.setup();
+		renderAssistant();
+		await openPanel(user);
+
+		await user.click(screen.getByRole('button', { name: BEYOND_WORK_QUESTION }));
+
+		expect((await screen.findAllByText(BEYOND_WORK_ANSWER)).length).toBeGreaterThan(0);
+		expect(screen.getByRole('link', { name: 'Beyond Work · Visit the page' })).toHaveAttribute('href', '/beyond-work');
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('shows the same answer and link for a typed Beyond Work overview', async () => {
+		const user = userEvent.setup();
+		renderAssistant();
+		await openPanel(user);
+
+		await user.type(screen.getByRole('textbox', { name: /ask a question/i }), 'tell me about beyond work{Enter}');
+
+		expect((await screen.findAllByText(BEYOND_WORK_ANSWER)).length).toBeGreaterThan(0);
+		expect(screen.getByRole('link', { name: 'Beyond Work · Visit the page' })).toHaveAttribute('href', '/beyond-work');
+		expect(fetch).not.toHaveBeenCalled();
 	});
 
 	it('shows a friendly notice when the server returns a rate-limit error', async () => {
