@@ -68,8 +68,13 @@ export default function PortfolioAssistant() {
 		// decoded back here, and plain internal paths get client-side routing
 		// instead of a full page navigation.
 		function handleClick(event: MouseEvent) {
-			const anchor = (event.target as HTMLElement | null)?.closest('a.familiar-sources__link');
-			const href = anchor?.getAttribute('href');
+			const anchor = (event.target as HTMLElement | null)?.closest('a[href]');
+			if (!anchor) return;
+
+			// Any link followed from the chat collapses it so the destination is visible.
+			assistant?.close();
+
+			const href = anchor.matches('.familiar-sources__link') ? anchor.getAttribute('href') : null;
 			if (!href) return;
 
 			const sectionId = sectionIdFromLink(href);
@@ -85,11 +90,23 @@ export default function PortfolioAssistant() {
 			}
 		}
 
+		// pointerdown rather than click: close() moves focus to the launcher, and
+		// doing that before the browser's own mousedown focus lets whatever the
+		// visitor clicked (e.g. a form field) still receive focus.
+		function handleOutsidePointerDown(event: PointerEvent) {
+			if (!assistant?.isOpen()) return;
+			const target = event.target as Node | null;
+			if (target && container!.contains(target)) return;
+			assistant.close();
+		}
+
 		container.addEventListener('click', handleClick);
+		document.addEventListener('pointerdown', handleOutsidePointerDown, true);
 
 		return () => {
 			cancelled = true;
 			container.removeEventListener('click', handleClick);
+			document.removeEventListener('pointerdown', handleOutsidePointerDown, true);
 			assistant?.destroy();
 		};
 	}, []);

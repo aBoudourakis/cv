@@ -17,12 +17,12 @@ export default function InfoIconTooltip({
 	/** RENDER **/
 	return (
 		tooltipText && tooltipText?.length > 0 ? (
-			<div
+			<span
 				className={`${styles.InfoIcon}${className ? ` ${className}` : ''}`} title={tooltipText}
 				style={style}
 			>
 				<InfoIcon />
-			</div>
+			</span>
 		) : (
 			<InfoIcon />
 		)

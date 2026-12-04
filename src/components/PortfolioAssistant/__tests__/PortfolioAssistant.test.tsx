@@ -95,6 +95,34 @@ describe('PortfolioAssistant', () => {
 		expect(within(reopenedPicker).getByLabelText(/wizard \(current mascot\)/i)).toBeInTheDocument();
 	});
 
+	it('collapses when the visitor clicks outside the chat window', async () => {
+		const user = userEvent.setup();
+		render(
+			<MemoryRouter>
+				<button type="button">Outside</button>
+				<PortfolioAssistant />
+			</MemoryRouter>,
+		);
+		await openPanel(user);
+
+		await user.click(screen.getByRole('button', { name: /close assistant/i }).closest('[role="dialog"]')!);
+		expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+		await user.click(screen.getByRole('button', { name: 'Outside' }));
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+	});
+
+	it('collapses when the visitor follows a link presented in the chat', async () => {
+		const user = userEvent.setup();
+		renderAssistant();
+		await openPanel(user);
+
+		await user.click(screen.getByRole('button', { name: BEYOND_WORK_QUESTION }));
+		await user.click(await screen.findByRole('link', { name: 'Beyond Work · Visit the page' }));
+
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+	});
+
 	it('cannot submit an empty or whitespace-only question', async () => {
 		const user = userEvent.setup();
 		renderAssistant();
